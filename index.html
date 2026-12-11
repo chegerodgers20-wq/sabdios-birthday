@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday, Sabdio 🌸</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root { --rose:#ff7eb6; --blue:#6aa8ff; --ink:#fff; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin:0; height:100%; background:#020308; overflow:hidden; color:var(--ink);
+    font-family:'Cormorant Garamond', Georgia, serif; }
+  iframe { position:fixed; inset:0; width:100%; height:100%; border:0; opacity:0; transition:opacity 1.4s ease; }
+  iframe.on { opacity:1; }
+  #veil { position:fixed; inset:0; pointer-events:none;
+    background: radial-gradient(ellipse at 50% 100%, rgba(2,3,8,.85), rgba(2,3,8,0) 62%); }
+
+  /* Photo frame */
+  #photo { position:fixed; top:max(18px, env(safe-area-inset-top)); left:50%;
+    width:min(46vw, 230px); aspect-ratio:4/5; transform:translate(-50%,-14px) rotate(-2deg);
+    opacity:0; transition:opacity 1.2s ease, transform 1.2s ease; pointer-events:none;
+    padding:8px 8px 8px; background:rgba(255,255,255,.92); border-radius:6px;
+    box-shadow:0 18px 50px rgba(0,0,0,.6); }
+  #photo.show { opacity:1; transform:translate(-50%,0) rotate(-2deg); }
+  #photo .img { width:100%; height:100%; border-radius:3px; background:center/cover no-repeat,
+    linear-gradient(135deg,#ff7eb6,#6aa8ff); display:flex; align-items:center; justify-content:center;
+    color:#fff; font:400 11px 'Montserrat',sans-serif; letter-spacing:.12em; text-transform:uppercase; text-align:center; padding:10px; }
+
+  /* Text card */
+  #card { position:fixed; left:50%; bottom:max(76px, calc(env(safe-area-inset-bottom) + 70px));
+    transform:translateX(-50%); width:min(92vw, 620px); text-align:center; padding:22px 24px;
+    background:rgba(10,12,24,.52); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,.16); border-radius:22px; box-shadow:0 14px 40px rgba(0,0,0,.55);
+    transition:opacity .8s ease, transform .8s ease; max-height:46vh; overflow:auto; }
+  #card.out { opacity:0; transform:translateX(-50%) translateY(12px); }
+  #card h1 { margin:0 0 6px; font-weight:600; font-size:clamp(34px, 8vw, 56px); line-height:1.05;
+    background:linear-gradient(90deg,var(--rose),#fff,var(--blue)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  #card p { margin:0; font-size:clamp(19px, 4.6vw, 25px); line-height:1.5; font-style:italic; }
+  #card p + p { margin-top:10px; }
+  #card .sign { margin-top:12px; font-style:normal; font-weight:600; color:var(--rose); }
+
+  /* Controls */
+  #next { position:fixed; left:50%; bottom:max(20px, env(safe-area-inset-bottom)); transform:translateX(-50%);
+    font:400 12px 'Montserrat',sans-serif; letter-spacing:.2em; text-transform:uppercase; color:#fff; cursor:pointer;
+    padding:12px 26px; border-radius:999px; border:1px solid rgba(255,255,255,.35);
+    background:linear-gradient(135deg, rgba(255,60,140,.45), rgba(50,110,255,.5)); box-shadow:0 0 22px rgba(90,140,255,.4); }
+  #next:hover { box-shadow:0 0 30px rgba(255,120,190,.6); }
+  #dots { position:fixed; top:max(10px, env(safe-area-inset-top)); right:14px; display:flex; gap:6px; }
+  #dots i { width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,.25); transition:background .4s, transform .4s; }
+  #dots i.on { background:var(--rose); transform:scale(1.4); }
+
+  /* Falling petals */
+  .petal { position:fixed; top:-30px; width:12px; height:16px; border-radius:60% 0 60% 0; opacity:.0; pointer-events:none;
+    background:linear-gradient(135deg,var(--rose),#ff3d8b); animation:fall linear forwards; }
+  @keyframes fall { 0%{opacity:0;transform:translateY(0) rotate(0)} 10%{opacity:.8}
+    100%{opacity:0;transform:translateY(105vh) translateX(60px) rotate(540deg)} }
+</style>
+</head>
+<body>
+<iframe id="flowers" src="flowers.html" title="Flowers"></iframe>
+<iframe id="garden" src="garden.html" title="Butterfly garden"></iframe>
+<div id="veil"></div>
+<div id="photo"><div class="img"></div></div>
+<div id="card"></div>
+<div id="dots"></div>
+<button id="next">Begin</button>
+
+<script>
+/* ============================================================
+   EDIT YOUR WORDS HERE
+   scene: 'flowers' or 'garden'   flower: lily|rose|spider|sunflower|lavender|hydrangea|bouquet
+   photo: file inside /images (leave '' for none)
+   ============================================================ */
+const STORY = [
+  { scene:'flowers', flower:'lily', photo:'', title:'Happy Birthday, Sabdio',
+    lines:['Today the world got a little brighter, because today is the day you were born.',
+           'I made this garden for you.'] },
+
+  { scene:'flowers', flower:'rose', photo:'photo1.jpg',
+    lines:['Every flower here is a reminder of how you have made my life bloom.'] },
+
+  { scene:'flowers', flower:'sunflower', photo:'photo2.jpg',
+    lines:['I still remember the day I met you. I did not know it then, but my life was about to change.',
+           'Since that day, you have turned ordinary days into ones I never want to forget.'] },
+
+  { scene:'flowers', flower:'hydrangea', photo:'photo3.jpg',
+    lines:['I love the way you laugh, the way you care, and the way you make home feel like wherever you are.',
+           'You make me want to be a better man.'] },
+
+  { scene:'flowers', flower:'bouquet', photo:'photo4.jpg',
+    lines:['My wish for you is simple:',
+           'may your days be as colorful as these flowers, and may you always know how deeply you are loved.'] },
+
+  /* ---------- FINALE: the poem, over the butterfly garden ---------- */
+  { scene:'garden', photo:'', title:'For Sabdio',
+    lines:['Before the garden learned to bloom,',
+           'before the first petal found the light,',
+           'there was a quiet place in me',
+           "that didn't know it was waiting for you."] },
+  { scene:'garden', photo:'photo5.jpg',
+    lines:['Then you came, and softly, like spring,',
+           'you turned the whole of me to color.',
+           'The grey hours blushed, the silence sang,',
+           'and I remembered how it feels to wonder.'] },
+  { scene:'garden', photo:'',
+    lines:['You are the gold in the morning,',
+           'the hush in the evening air,',
+           'the reason my heart keeps opening',
+           'like a flower that has finally been seen.'] },
+  { scene:'garden', photo:'',
+    lines:['I have looked at every bloom in the world,',
+           'and none of them have your way of glowing.',
+           'They only borrow a little of the light',
+           'that already lives in you.'] },
+  { scene:'garden', photo:'',
+    lines:['So let the butterflies carry this to you,',
+           'on wings of pink and midnight blue:',
+           'that I would plant a thousand gardens',
+           'just to watch you walk through them.'] },
+  { scene:'garden', photo:'',
+    lines:['Another year has found you, my love,',
+           'and the world is softer for it.',
+           'May every day you live from here',
+           'be tender, bright, and wholly yours.'] },
+  { scene:'garden', photo:'photo8.jpg', last:true,
+    lines:['Happy Birthday, Sabdio.',
+           'You are my favorite kind of forever, princess. 💗'],
+    sign:'Forever yours, Rodgers' }
+];
+
+/* ============================================================ */
+const $ = id => document.getElementById(id);
+const card = $('card'), photo = $('photo'), btn = $('next'), dots = $('dots');
+const frames = { flowers: $('flowers'), garden: $('garden') };
+let idx = -1, busy = false;
+
+STORY.forEach(() => dots.appendChild(document.createElement('i')));
+
+function setPhoto(name) {
+  if (!name) { photo.classList.remove('show'); return; }
+  const img = photo.querySelector('.img');
+  img.textContent = '';
+  img.style.backgroundImage = `url(images/${name})`;
+  // If the picture is missing, show a soft placeholder instead of a broken image
+  const probe = new Image();
+  probe.onload = () => { img.textContent = ''; };
+  probe.onerror = () => { img.style.backgroundImage = ''; img.textContent = 'Add ' + name; };
+  probe.src = `images/${name}`;
+  photo.classList.add('show');
+}
+
+function showScene(scene, flower) {
+  for (const k in frames) frames[k].classList.toggle('on', k === scene);
+  if (scene === 'flowers' && flower) {
+    try { // same-origin only (works on GitHub Pages)
+      const pill = frames.flowers.contentDocument.querySelector(`.pill[data-flower="${flower}"]`);
+      if (pill) pill.click();
+    } catch (e) {}
+  }
+}
+
+function petals(n = 18) {
+  for (let i = 0; i < n; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.animationDuration = 6 + Math.random() * 6 + 's';
+    p.style.animationDelay = Math.random() * 3 + 's';
+    p.style.transform = `scale(${0.6 + Math.random()})`;
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 14000);
+  }
+}
+
+function go(i) {
+  if (busy || i >= STORY.length) return;
+  busy = true;
+  const s = STORY[i];
+  card.classList.add('out');
+  setTimeout(() => {
+    showScene(s.scene, s.flower);
+    setPhoto(s.photo);
+    card.innerHTML = (s.title ? `<h1>${s.title}</h1>` : '') +
+      s.lines.map(l => `<p>${l}</p>`).join('') +
+      (s.sign ? `<p class="sign">${s.sign}</p>` : '');
+    card.scrollTop = 0;
+    card.classList.remove('out');
+    [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i));
+    btn.textContent = s.last ? 'Again 🌸' : 'Continue';
+    if (s.last || i === 0) petals(s.last ? 40 : 14);
+    idx = i;
+    busy = false;
+  }, idx < 0 ? 0 : 650);
+}
+
+btn.addEventListener('click', () => {
+  if (idx >= STORY.length - 1) { go(0); return; }
+  go(idx + 1);
+});
+addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); btn.click(); }
+  if (e.key === 'ArrowLeft' && idx > 0) go(idx - 1);
+});
+
+// Start: flowers bloom first, then the first message
+frames.flowers.addEventListener('load', () => { if (idx < 0) go(0); }, { once: true });
+setTimeout(() => { if (idx < 0) go(0); }, 2500);
+</script>
+</body>
+</html>
